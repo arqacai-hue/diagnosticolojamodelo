@@ -5,44 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnóstico da sua loja · Loja Modelo Arqaçaí</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: acolhedor e simples, como uma conversa com a arquiteta — uma pergunta por vez
-   IDEA: uma ficha de avaliação da loja que, no fim, vira uma mandala
-   PICTURE: a mandala de 8 pétalas, uma por área da loja, colorida pelo estado
-   COLOUR and TYPE: roxo Arqaçaí #4a1f5c dominante, lilás de apoio, semáforo só no resultado; Poppins + Nunito Sans
-   LAYOUT: coluna única calma, cartões grandes para tocar, barra de progresso fixa */
+/* Linha visual da Loja Modelo: grafite + creme + laranja; Poppins + Nunito Sans; uma pergunta por vez; mandala no fim */
 :root{color-scheme:light dark;
---roxo:#4a1f5c;--roxo2:light-dark(#6b3a80,#c9a6d8);--lil:light-dark(#f4edf7,#2a1c31);--lil2:light-dark(#e4d6ea,#3e2a48);
---bg:light-dark(#fbf8fc,#150e18);--card:light-dark(#fff,#1f1524);--ink:light-dark(#2a2230,#efe7f2);--mut:light-dark(#76687c,#b3a5b9);
+--graf:#1F1F1F;--lar:#E2561A;--lar2:light-dark(#c9531c,#F07A3E);
+--lil:light-dark(#f2ecdf,#2a2826);--lil2:light-dark(#e2d9c6,#3d3a36);
+--bg:light-dark(#f7f3ea,#171615);--card:light-dark(#fff,#211f1d);--ink:light-dark(#1F1F1F,#f2ecdf);--mut:light-dark(#6b655b,#b0a899);
 --crit:#d64545;--aten:#e8a317;--bom:#2f9e5b;--critT:light-dark(#f6d2d2,#4a2024);--atenT:light-dark(#fae6b8,#463614);--bomT:light-dark(#cfeedb,#173a25)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.12;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(30px,6vw,46px)}h2{font-size:clamp(22px,4.4vw,30px)}h3{font-size:18px}
-header.top{background:var(--roxo);color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;gap:14px}
-header.top img{height:46px}header.top b{font-family:Poppins;font-size:15px;font-weight:600}header.top span{display:block;font-size:13px;opacity:.85}
+h1{font-size:clamp(30px,6vw,46px);font-weight:800}h2{font-size:clamp(22px,4.4vw,30px)}h3{font-size:18px}
+h1 em,h2 em{font-style:italic;color:var(--lar2)}
+header.top{background:var(--graf);color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;gap:14px;border-bottom:4px solid var(--lar)}
+header.top img{height:46px}header.top b{font-family:Poppins;font-size:15px;font-weight:600}header.top span{display:block;font-size:13px;opacity:.8}
 .wrap{max-width:720px;margin:0 auto;padding:24px max(5vw,16px) 120px}
 .prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px max(5vw,16px);border-bottom:1px solid var(--lil2)}
-.prog .bar{height:8px;background:var(--lil2);border-radius:9px;overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--roxo2);transition:width .3s}
+.prog .bar{height:8px;background:var(--lil2);border-radius:9px;overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--lar);transition:width .3s}
 .prog small{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-top:5px}
-.area{display:inline-block;background:var(--lil);color:var(--roxo2);font-weight:700;font-size:14px;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.area{display:inline-flex;align-items:center;gap:8px;background:var(--lil);color:var(--ink);font:600 13px Poppins,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:12px}
+.area::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lar)}
 .dica{background:var(--lil);border-radius:12px;padding:10px 14px;color:var(--mut);font-size:15px;margin:6px 0 18px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:58px;padding:14px 16px;border:2px solid var(--lil2);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
-.opt:hover{border-color:var(--roxo2)}.opt:focus-visible{outline:3px solid var(--roxo2);outline-offset:2px}
-.opt.on{border-color:var(--roxo2);background:var(--lil)}
-.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--roxo2)}.opt.on .dot{background:var(--roxo2);box-shadow:inset 0 0 0 4px var(--card)}
+.opt:hover{border-color:var(--lar2)}.opt:focus-visible{outline:3px solid var(--lar2);outline-offset:2px}
+.opt.on{border-color:var(--lar2);background:var(--lil)}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--lar2)}.opt.on .dot{background:var(--lar2);box-shadow:inset 0 0 0 4px var(--card)}
 .opt.sec{min-height:48px;border-style:dashed;color:var(--mut);font-size:15px}
+.opt.big{flex-direction:column;align-items:flex-start;gap:4px;padding:18px}.opt.big b{font-family:Poppins;font-size:18px}.opt.big span{color:var(--mut);font-size:15px}
 .nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--lil2);padding:12px max(5vw,16px);display:flex;gap:10px;justify-content:center;z-index:6}
 .nav .in{max-width:720px;width:100%;display:flex;gap:10px}
-.btn{min-height:50px;padding:0 22px;border-radius:12px;border:0;font:700 16px "Nunito Sans",sans-serif;cursor:pointer;background:var(--roxo);color:#fff}
-.btn:disabled{opacity:.4;cursor:not-allowed}.btn.gh{background:transparent;color:var(--roxo2);border:2px solid var(--lil2)}.btn.full{flex:1}
-.btn:focus-visible{outline:3px solid var(--roxo2);outline-offset:2px}
+.btn{min-height:50px;padding:0 22px;border-radius:12px;border:0;font:700 16px "Nunito Sans",sans-serif;cursor:pointer;background:var(--graf);color:#fff}
+:root .btn{background:light-dark(#1F1F1F,#E2561A)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.gh{background:transparent;color:var(--ink);border:2px solid var(--lil2)}.btn.full{flex:1}
+.btn:focus-visible{outline:3px solid var(--lar2);outline-offset:2px}
 label.f{display:block;font-weight:700;margin:16px 0 6px}
-input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;font:16px "Nunito Sans",sans-serif;padding:13px 14px;border:2px solid var(--lil2);border-radius:12px;background:var(--card);color:var(--ink)}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--roxo2)}
+input[type=text],textarea{width:100%;font:16px "Nunito Sans",sans-serif;padding:13px 14px;border:2px solid var(--lil2);border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--lar2)}
 textarea{min-height:110px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips .opt{width:auto;min-height:46px;padding:8px 14px}
 .intro li{margin:6px 0}.lead{font-size:18px;color:var(--mut)}
@@ -54,30 +54,25 @@ textarea{min-height:110px;resize:vertical}
 .cards{display:grid;gap:12px}
 .ac{background:var(--card);border-radius:14px;padding:14px 16px;border:1px solid var(--lil2);border-left:6px solid var(--c)}
 .ac .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.ac .n{font:700 22px Poppins;color:var(--c);white-space:nowrap}
-.ac p{margin:4px 0 0;font-size:15px;color:var(--mut)}.ac .tag{font-size:13px;font-weight:700;color:var(--c)}
-.prio{background:var(--roxo);color:#fff;border-radius:16px;padding:18px 20px;margin:22px 0}.prio ol{margin:8px 0 0;padding-left:22px}.prio li{margin:6px 0}
+.ac p{margin:4px 0 0;font-size:15px;color:var(--mut)}.ac .tag{font-size:13px;font-weight:700;color:var(--c)}.ac .aula{display:block;margin-top:6px;font-size:14px;color:var(--ink)}
+.prio{background:#1F1F1F;color:#f2ecdf;border-radius:16px;padding:18px 20px;margin:22px 0;border-left:6px solid var(--lar);-webkit-print-color-adjust:exact;print-color-adjust:exact}.prio ol{margin:8px 0 0;padding-left:22px}.prio li{margin:6px 0}.prio h3{color:#fff}
 .resp{font-size:15px}.resp div{padding:8px 0;border-bottom:1px solid var(--lil2)}.resp b{display:block}
 .acts{display:grid;gap:10px;margin-top:22px}.acts .btn{width:100%}
 .msg{font-size:14px;color:var(--mut);text-align:center;min-height:20px}
 .hide{display:none!important}
-@media print{.prog,.nav,.acts,.noprint,.envio,header.top{display:none!important}body{background:#fff;color:#2a2230}.wrap{padding:0}.ac,.prio{break-inside:avoid}details{display:block}details>*{display:block}.resp{font-size:11pt}.printhead{display:flex!important}}
-.printhead{display:none;background:#4a1f5c;color:#fff;border-radius:10px;padding:12px 18px;align-items:center;gap:16px;margin-bottom:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.printhead img{height:50px}
 .passos{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;counter-reset:p}
 .passos li{counter-increment:p;display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--lil2);border-radius:14px;padding:14px 16px}
-.passos li::before{content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;background:var(--roxo);color:#fff;font:700 16px Poppins,sans-serif;display:flex;align-items:center;justify-content:center}
-.passos li>div>b{display:block;font-family:Poppins,sans-serif;font-size:16px}.passos span b{color:var(--ink)}.passos span{color:var(--mut);font-size:15px}
-.envio{background:var(--lil);border:2px solid var(--roxo2);border-radius:16px;padding:18px 20px;margin:22px 0}
-.envio h2{color:var(--roxo2)}
-.copia{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:6px 0 12px}
-.copia code{flex:1 1 210px;display:flex;align-items:center;background:var(--card);border:2px dashed var(--roxo2);border-radius:12px;padding:10px 12px;font:700 15px/1.35 "Nunito Sans",sans-serif;color:var(--ink);overflow-wrap:break-word}
-.copia .btn{min-height:46px;padding:0 16px;font-size:14px}
-.ok{color:var(--bom);font-weight:700}
+.passos li::before{content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;background:var(--lar);color:#fff;font:700 16px Poppins,sans-serif;display:flex;align-items:center;justify-content:center}
+.passos li>div>b{display:block;font-family:Poppins,sans-serif;font-size:16px}.passos span{color:var(--mut);font-size:15px}.passos span b{color:var(--ink)}
+.prox{background:var(--lil);border:2px solid var(--lar2);border-radius:16px;padding:18px 20px;margin:26px 0}
+.printhead{display:none;background:#1F1F1F;color:#fff;border-radius:10px;padding:12px 18px;align-items:center;gap:16px;margin-bottom:14px;border-bottom:4px solid #E2561A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.printhead img{height:50px}
+@media print{.prog,.nav,.acts,.noprint,header.top{display:none!important}body{background:#fff;color:#1F1F1F}.wrap{padding:0}.ac,.prio,.prox{break-inside:avoid}details>*{display:block}.resp{font-size:11pt}.printhead{display:flex!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top"><img src="data:image/png;base64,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" alt="Arqaçaí"><div><b>Loja Modelo Arqaçaí</b><span>Etapa 1 · Diagnóstico da sua loja</span></div></header>
+<header class="top"><img src="data:image/png;base64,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" alt="Arqaçaí"><div><b>Loja Modelo Arqaçaí</b><span>Diagnóstico da sua loja</span></div></header>
 <div class="prog hide" id="prog"><div class="bar"><i id="pbar"></i></div><small><span id="ptxt"></span><span id="parea"></span></small></div>
 <main class="wrap" id="app"></main>
 <div class="nav hide" id="nav"><div class="in"><button class="btn gh" id="bBack" type="button">Voltar</button><button class="btn full" id="bNext" type="button">Próxima</button></div></div>
@@ -85,19 +80,18 @@ textarea{min-height:110px;resize:vertical}
 <script>
 {
 const LOGO="data:image/png;base64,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";
-const EMAIL="arqacai@gmail.com";
 const AREAS=[
- {id:"fluxo",nome:"Caminho do cliente"},
- {id:"oper",nome:"Operação e equipe"},
- {id:"freezer",nome:"Freezers e temperatura"},
- {id:"expo",nome:"Exposição dos produtos"},
- {id:"marca",nome:"Identidade da marca"},
- {id:"cores",nome:"Cores da loja"},
- {id:"luz",nome:"Iluminação"},
- {id:"mat",nome:"Fachada, conforto e materiais"}];
-const DIAS=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado"],PERIODOS=["Manhã","Tarde","Noite"];
+ {id:"fluxo",nome:"Caminho do cliente",aula:"Aula 02 · Planta de layout"},
+ {id:"oper",nome:"Operação e equipe",aula:"Aula 02 · Planta de layout"},
+ {id:"freezer",nome:"Freezers e temperatura",aula:"Aulas 02 e 03 · Layout e pontos elétricos"},
+ {id:"expo",nome:"Exposição dos produtos",aula:"Aula 02 · Planta de layout"},
+ {id:"marca",nome:"Identidade da marca",aula:"Aula 01 · Conhecendo o projeto Modelo"},
+ {id:"cores",nome:"Cores da loja",aula:"Aula 01 · Conhecendo o projeto Modelo"},
+ {id:"luz",nome:"Iluminação",aula:"Aula 05 · Iluminação"},
+ {id:"mat",nome:"Fachada, conforto e materiais",aula:"Aulas 04 e 06 · Hidráulica e forro"}];
 const NA="Não se aplica à minha loja", NS="Não sei responder";
-const Q=[
+/* Caminho A: já tenho loja (funcionando ou em reforma) */
+const QA=[
  ["fluxo","Quando o cliente entra pela primeira vez, ele sabe para onde ir sem ninguém explicar?","Pense em alguém que nunca foi à sua loja.",[["Sim, ele entende sozinho",100],["Às vezes fica perdido",50],["Quase sempre precisa perguntar",0]]],
  ["fluxo","No self-service, o cliente segue um caminho em sequência, sem voltar?","O caminho ideal é em linha: pega o copo → sorvete ou açaí → acompanhamentos → balança → caixa.",[["Sim, é tudo em sequência",100],["Mais ou menos, tem algumas idas e voltas",50],["Não, ele cruza a loja ou volta no caminho",0],[NA,null]]],
  ["fluxo","Em horário de movimento, junta gente na frente dos freezers ou da balança?","",[["Não, flui bem",100],["Às vezes junta",50],["Sempre junta, e já vi cliente desistir de entrar",0]]],
@@ -132,190 +126,208 @@ const Q=[
  ["mat","As mesas e os assentos são confortáveis e do tamanho certo?","",[["Sim",100],["Algumas mesas são pequenas ou apertadas",50],["Os clientes reclamam ou comem em pé",0],[NA+" (não tenho mesas)",null]]],
  ["mat","O piso e as bancadas são fáceis de limpar e estão bem conservados?","",[["Sim",100],["Têm alguns desgastes",50],["Estão muito desgastados ou difíceis de limpar",0]]],
  ["mat","Os móveis e balcões de marcenaria estão em bom estado, sem estufar ou descascar?","",[["Sim",100],["Uma parte está gasta",50],["Não, estão bem estragados",0],[NA+" (não tenho marcenaria)",null]]]
-].map((x,i)=>({i,a:x[0],q:x[1],d:x[2],o:x[3]}));
-const FOTOS=["Fachada","Entrada","Salão","Freezers","Balcão e caixa","Cozinha","Planta ou desenho da loja"];
-const PERFIL={nome:"",loja:"",cidade:"",email:"",wpp:"",tipo:"",modelo:"",situacao:"",tam:"",func:"",prod:[]};
-const AGENDA={dias:[],periodos:[],obs:""};
-let S={step:0,p:{...PERFIL},r:{},ab:{prob:"",quer:""},ag:{...AGENDA,dias:[],periodos:[]}};
+];
+/* Caminho B: ainda não tenho loja (quanto mais definido, mais pronto) */
+const NAB="Ainda não pensei nisso";
+const QB=[
+ ["fluxo","Você já decidiu como o cliente vai comprar?","",[["Sim: self-service, balcão ou os dois, já está decidido",100],["Estou em dúvida entre os modelos",50],[NAB,0]]],
+ ["fluxo","Você já tem o ponto da loja?","",[["Sim, já tenho o ponto (alugado ou próprio)",100],["Estou visitando opções",50],["Ainda não comecei a procurar",0]]],
+ ["fluxo","Você sabe de quantos metros quadrados precisa para o seu modelo de loja?","A Loja Modelo foi pensada para cerca de 60 m², com cozinha e lavabo.",[["Sim, sei o tamanho ideal",100],["Tenho uma noção",50],["Não sei",0]]],
+ ["fluxo","A loja vai ter delivery?","Se tiver, o entregador precisa retirar os pedidos sem atravessar o salão.",[["Sim, e já pensei por onde o entregador vai retirar",100],["Sim, mas ainda não pensei nisso",40],["Não vou ter delivery",null]]],
+ ["oper","Você já trabalhou ou tem experiência com sorveteria ou açaiteria?","",[["Sim, já tenho ou tive loja do ramo",100],["Já trabalhei ou acompanhei de perto",60],["Vai ser a minha primeira experiência",20]]],
+ ["oper","Você já sabe quantas pessoas vão trabalhar por turno, e a função de cada uma?","Exemplo: uma no caixa, uma repondo, uma na cozinha.",[["Sim, já está definido",100],["Tenho uma ideia",50],["Ainda não pensei nisso",0]]],
+ ["oper","Vai ter cozinha ou área de preparo (para frutas, caldas, mousses)?","",[["Sim, e sei onde ela vai ficar no ponto",100],["Sim, mas ainda não sei onde",50],[NS,"ns"],["Não vou ter preparo na loja",null]]],
+ ["freezer","Você já sabe o que vai vender?","Sorvete de massa, açaí, picolé, milkshake, taças…",[["Sim, cardápio e quantidade de sabores definidos",100],["Sei os produtos, mas não quantos sabores",50],["Ainda estou decidindo",0]]],
+ ["freezer","Você sabia que açaí e sorvete precisam de freezers separados, em temperaturas diferentes?","",[["Sim, já estou contando com isso",100],["Não sabia",20],[NA+" (vou vender só um dos dois)",null]]],
+ ["freezer","Você já pesquisou ou orçou os freezers?","",[["Sim, já tenho orçamento",100],["Já pesquisei modelos",50],["Ainda não",0]]],
+ ["expo","Como você imagina a exposição do sorvete ou do açaí?","Cubas são as vasilhas de inox que ficam encaixadas no freezer.",[["Em cubas, no freezer expositor",100],["Em caixas ou potes",50],[NS,"ns"]]],
+ ["expo","Você já tem a lista de acompanhamentos (frutas, caldas, granola…)?","",[["Sim, lista pronta",100],["Tenho algumas ideias",50],["Ainda não",0]]],
+ ["expo","Você pretende ter produtos para compra por impulso perto do caixa?","Exemplo: potes para levar, picolés, granola, balas.",[["Sim, já pensei em quais",100],["Talvez",50],["Não tinha pensado nisso",0]]],
+ ["marca","Você já tem o nome da loja?","",[["Sim, nome definido",100],["Tenho algumas opções",50],["Ainda não",0]]],
+ ["marca","A marca já tem logo?","",[["Sim, feita por um designer",100],["Sim, eu fiz ou peguei pronta",50],["Ainda não",0]]],
+ ["marca","Você já sabe para quem é a sua loja?","Exemplos: famílias, jovens, quem faz academia, público de bairro, turistas.",[["Sim, sei bem o meu público",100],["Tenho uma ideia",50],["Ainda não pensei nisso",0]]],
+ ["marca","Você consegue dizer em uma palavra o que a sua marca quer transmitir?","Exemplos: divertida, natural, sofisticada, infantil, artesanal.",[["Sim, sei bem",100],["Tenho uma ideia",50],["Nunca pensei nisso",0]]],
+ ["cores","A marca já tem cores definidas?","",[["Sim, cores oficiais definidas",100],["Tenho preferências",50],["Ainda não",0]]],
+ ["cores","Como você pretende escolher as cores da loja?","",[["Pensando na marca e no público",100],["Pelas cores de que eu gosto",40],["Ainda não pensei nisso",20]]],
+ ["cores","Você já juntou referências de lojas de que gosta?","Fotos, Instagram, lojas que você já visitou.",[["Sim, tenho várias salvas",100],["Algumas",50],["Ainda não",0]]],
+ ["luz","Você sabe que tipo de luz quer para o salão?","Luz amarela parece luz de casa. Luz branca parece luz de farmácia.",[["Sim, luz quente (amarela)",100],["Luz branca (fria)",20],[NS,"ns"]]],
+ ["luz","Você já pensou em iluminar os freezers e a vitrine para valorizar o produto?","Exemplo: fita de LED dentro do freezer ou spot apontado para ele.",[["Sim",100],["Não tinha pensado nisso",0]]],
+ ["luz","A loja vai abrir à noite?","Se abrir, a fachada iluminada chama a atenção de quem passa.",[["Sim, e quero a fachada iluminada",100],["Sim, mas ainda não pensei na fachada",40],["Não, só durante o dia",null]]],
+ ["mat","Você já sabe quanto pode investir na obra e nos equipamentos?","",[["Sim, tenho o valor definido",100],["Tenho uma ideia",50],["Ainda não sei",0]]],
+ ["mat","Você já tem marceneiro, serralheiro ou empreiteiro para executar a obra?","",[["Sim, já tenho de confiança",100],["Estou pesquisando",50],["Ainda não",0]]],
+ ["mat","O ponto (ou o ponto que você procura) é bem visível da rua?","",[["Sim, bem visível",100],["Mais ou menos",50],[NS+" (ainda não tenho ponto)","ns"]]],
+ ["mat","Você tem um prazo para inaugurar?","",[["Sim, data definida",100],["Tenho uma previsão",60],["Ainda não",30]]]
+];
+const mk=a=>a.map((x,i)=>({i,a:x[0],q:x[1],d:x[2],o:x[3]}));
+const QS={tem:mk(QA),nao:mk(QB)};
+const FOTOS_TEM=["Fachada","Entrada","Salão","Freezers","Balcão e caixa","Cozinha","Planta ou desenho da loja"];
+const FOTOS_NAO=["Fachada do ponto","Interior do ponto","Planta ou croqui","Referências de lojas","Logo ou marca"];
+const PERFIL={nome:"",loja:"",cidade:"",caminho:"",tipo:"",modelo:"",tam:"",func:"",prod:[]};
+let S={step:0,p:{...PERFIL},r:{},ab:{prob:"",quer:""}};
 const fotos={};
-try{const s=JSON.parse(localStorage.getItem("diagLojaModelo")||"null");if(s&&s.p){S=Object.assign(S,s);S.p=Object.assign({...PERFIL},S.p);S.ag=Object.assign({...AGENDA,dias:[],periodos:[]},S.ag||{})}}catch(e){}
-const save=()=>{try{localStorage.setItem("diagLojaModelo",JSON.stringify(S))}catch(e){}};
-const assunto=()=>`DIAGNÓSTICO LOJA MODELO | ${(S.p.loja||"Nome da loja").trim()} | ${(S.p.cidade||"Cidade-UF").trim()}`;
-const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim());
+try{const s=JSON.parse(localStorage.getItem("diagLojaModelo2")||"null");if(s&&s.p){S=Object.assign(S,s);S.p=Object.assign({...PERFIL},S.p)}}catch(e){}
+const save=()=>{try{localStorage.setItem("diagLojaModelo2",JSON.stringify(S))}catch(e){}};
 const app=document.getElementById("app"),nav=document.getElementById("nav"),prog=document.getElementById("prog");
 const bN=document.getElementById("bNext"),bB=document.getElementById("bBack");
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const areaOf=id=>AREAS.find(a=>a.id===id);
+const tem=()=>S.p.caminho==="tem";
+const Q=()=>QS[S.p.caminho||"tem"];
+const nomeLoja=()=>(S.p.loja||"").trim()||(tem()?"sua loja":"sua futura loja");
 
+/* passos: 0 intro · 1 caminho · 2 perfil · 3..(3+n-1) perguntas · 3+n abertas · 4+n resultado */
 function render(){
- const st=S.step,T=Q.length+3;save();window.scrollTo(0,0);
- prog.classList.toggle("hide",st===0||st>T);nav.classList.toggle("hide",st===0||st>T);
- if(st>0&&st<=T){document.getElementById("pbar").style.width=(st/T*100)+"%";
-  document.getElementById("ptxt").textContent=st===1?"Seus dados":(st<=Q.length+1?`Pergunta ${st-1} de ${Q.length}`:st===T?"Sua agenda":"Com as suas palavras");
-  document.getElementById("parea").textContent=st>1&&st<=Q.length+1?areaOf(Q[st-2].a).nome:"";}
+ const st=S.step,n=S.p.caminho?Q().length:0,T=n+3;save();window.scrollTo(0,0);
+ const inForm=st>=1&&st<=T;
+ prog.classList.toggle("hide",!inForm);nav.classList.toggle("hide",!inForm);
+ if(inForm){document.getElementById("pbar").style.width=(st/T*100)+"%";
+  document.getElementById("ptxt").textContent=st===1?"Para começar":st===2?(tem()?"Sobre a sua loja":"Sobre o seu projeto"):(st<=n+2?`Pergunta ${st-2} de ${n}`:"Com as suas palavras");
+  document.getElementById("parea").textContent=st>2&&st<=n+2?areaOf(Q()[st-3].a).nome:"";}
  if(st===0)return intro();
- if(st===1)return perfil();
- if(st<=Q.length+1)return pergunta(Q[st-2]);
- if(st===Q.length+2)return abertas();
- if(st===T)return agenda();
+ if(st===1)return caminho();
+ if(st===2)return perfil();
+ if(st<=n+2)return pergunta(Q()[st-3]);
+ if(st===n+3)return abertas();
  return resultado();
 }
 function intro(){
- app.innerHTML=`<span class="area">Primeira etapa da sua jornada</span><h1>Vamos conhecer a sua loja</h1>
- <p class="lead">Este diagnóstico é o ponto de partida da Loja Modelo. Com ele, um dos nossos arquitetos entende a sua realidade e marca com você uma <b>apresentação do diagnóstico</b>, ao vivo e on-line.</p>
+ const has=Object.keys(S.r).length;
+ app.innerHTML=`<span class="area">Loja Modelo Arqaçaí</span><h1>Vamos olhar para a <em>sua loja</em>.</h1>
+ <p class="lead">Este diagnóstico serve para quem já tem loja e para quem ainda vai abrir. Ele mostra onde você está bem, onde precisa de atenção e quais aulas da Loja Modelo merecem mais cuidado no seu caso.</p>
  <h2 style="margin-top:22px">Como funciona</h2>
  <ol class="passos">
-  <li><div><b>Preencha seus dados e a sua agenda</b><span>Nome, e-mail, WhatsApp e os dias e horários em que você pode participar da apresentação.</span></div></li>
-  <li><div><b>Responda as ${Q.length} perguntas sobre a loja</b><span>Uma por vez, é só tocar na resposta. No final, você vê a mandala da sua loja: onde está bom, onde precisa de atenção e onde está crítico.</span></div></li>
-  <li><div><b>Baixe o PDF e envie para ${EMAIL}</b><span>Use o título de e-mail que vamos mostrar no final. É assim que identificamos o seu diagnóstico quando ele chega.</span></div></li>
-  <li><div><b>Agendamos a apresentação com um arquiteto</b><span>Com o seu PDF em mãos, entramos em contato para confirmar o dia e o horário, dentro da disponibilidade que você informou.</span></div></li>
+  <li><div><b>Conte o seu momento</b><span>Se você já tem loja funcionando ou se ainda vai abrir. As perguntas mudam conforme a sua resposta.</span></div></li>
+  <li><div><b>Responda uma pergunta por vez</b><span>É só tocar na resposta. Leva cerca de 10 minutos.</span></div></li>
+  <li><div><b>Veja a mandala da sua loja</b><span>No final, você vê cada área em verde, amarelo ou vermelho, com as aulas que mais ajudam em cada uma. Se quiser, baixe o PDF para guardar.</span></div></li>
  </ol>
- <ul class="intro"><li>Leva cerca de 15 minutos. Se precisar parar, suas respostas ficam salvas neste aparelho.</li><li>Não existe resposta certa ou errada. Responda como a loja está <b>hoje</b>. Se a loja ainda não abriu, responda pensando no que você já planejou.</li><li>Se não souber, tudo bem: escolha "Não sei responder". Isso também nos ajuda.</li><li>Lembre-se: as consultorias acontecem em até <b>60 dias após a compra</b>. Quanto antes você enviar, antes conseguimos agendar.</li></ul>
- <button class="btn full" id="go" type="button" style="width:100%;margin-top:14px">${Object.keys(S.r).length?"Continuar de onde parei":"Começar o diagnóstico"}</button>
- ${Object.keys(S.r).length?'<button class="btn gh" id="reset" type="button" style="width:100%;margin-top:10px">Começar do zero</button>':""}`;
- document.getElementById("go").onclick=()=>{S.step=Object.keys(S.r).length?Math.min(Object.keys(S.r).length+2,Q.length+2):1;render()};
- const r=document.getElementById("reset");if(r)r.onclick=()=>{S={step:1,p:{...PERFIL},r:{},ab:{prob:"",quer:""},ag:{...AGENDA,dias:[],periodos:[]}};render()};
+ <ul class="intro"><li>Suas respostas ficam salvas neste aparelho. Se precisar parar, é só voltar depois.</li><li>Não existe resposta certa ou errada. Responda como as coisas estão <b>hoje</b>.</li><li>Se não souber, tudo bem: escolha "Não sei responder".</li></ul>
+ <button class="btn full" id="go" type="button" style="width:100%;margin-top:14px">${has?"Continuar de onde parei":"Começar o diagnóstico"}</button>
+ ${has?'<button class="btn gh" id="reset" type="button" style="width:100%;margin-top:10px">Começar do zero</button>':""}`;
+ document.getElementById("go").onclick=()=>{S.step=has&&S.p.caminho?Math.min(Object.keys(S.r).length+3,Q().length+3):1;render()};
+ const r=document.getElementById("reset");if(r)r.onclick=()=>{S={step:1,p:{...PERFIL},r:{},ab:{prob:"",quer:""}};render()};
+}
+function caminho(){
+ const c=S.p.caminho;
+ app.innerHTML=`<span class="area">Para começar</span><h2>Qual é o seu momento?</h2><div class="dica">As perguntas do diagnóstico mudam conforme a sua resposta.</div>
+ <div class="opts">
+  <button type="button" class="opt big ${c==="tem"?"on":""}" data-v="tem"><b>Já tenho loja</b><span>Funcionando ou em reforma.</span></button>
+  <button type="button" class="opt big ${c==="nao"?"on":""}" data-v="nao"><b>Ainda vou abrir</b><span>Estou planejando, com ou sem ponto escolhido.</span></button>
+ </div>`;
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(S.p.caminho&&S.p.caminho!==v)S.r={};S.p.caminho=v;
+  app.querySelectorAll(".opt").forEach(o=>o.classList.toggle("on",o===b));bN.disabled=false;save();setTimeout(()=>{if(S.step===1){S.step=2;render()}},280)});
+ bN.disabled=!c;bN.textContent="Próxima";
 }
 const chipSet=(key,vals,multi)=>`<div class="chips" data-k="${key}">${vals.map(v=>`<button type="button" class="opt ${multi?(S.p[key].includes(v)?"on":""):(S.p[key]===v?"on":"")}" data-v="${esc(v)}"><span class="dot"></span>${esc(v)}</button>`).join("")}</div>`;
 function perfil(){
- const p=S.p;
- app.innerHTML=`<span class="area">Seus dados</span><h2>Primeiro, conte quem é você</h2><div class="dica">Usamos o seu e-mail e o seu WhatsApp para agendar a apresentação do diagnóstico.</div>
+ const p=S.p,t=tem();
+ app.innerHTML=`<span class="area">${t?"Sobre a sua loja":"Sobre o seu projeto"}</span><h2>${t?"Conte um pouco sobre a sua loja":"Conte um pouco sobre o seu projeto"}</h2><div class="dica">Esses dados aparecem só no seu diagnóstico e no PDF, se você baixar.</div>
  <label class="f" for="nome">Seu nome</label><input type="text" id="nome" value="${esc(p.nome)}" autocomplete="name">
- <label class="f" for="loja">Nome da loja</label><input type="text" id="loja" value="${esc(p.loja)}">
+ <label class="f" for="loja">${t?"Nome da loja":"Nome da loja (se já tiver)"}</label><input type="text" id="loja" value="${esc(p.loja)}">
  <label class="f" for="cidade">Cidade e estado</label><input type="text" id="cidade" value="${esc(p.cidade)}" placeholder="Ex.: Vitória da Conquista - BA">
- <label class="f" for="email">Seu e-mail</label><input type="email" id="email" value="${esc(p.email)}" autocomplete="email" inputmode="email" placeholder="seuemail@exemplo.com">
- <label class="f" for="wpp">Seu WhatsApp com DDD</label><input type="tel" id="wpp" value="${esc(p.wpp)}" autocomplete="tel" placeholder="(00) 00000-0000">
- <label class="f">A sua loja é</label>${chipSet("tipo",["Sorveteria","Açaiteria","Sorveteria e açaiteria","Gelateria"])}
- <label class="f">Como o cliente compra</label>${chipSet("modelo",["Self-service (ele mesmo monta)","Balcão (a equipe serve)","Os dois"])}
- <label class="f">Situação da loja</label>${chipSet("situacao",["Funcionando","Em reforma","Ainda vai abrir"])}
- <label class="f">Tamanho aproximado</label>${chipSet("tam",["Até 30 m²","30 a 60 m²","60 a 100 m²","Mais de 100 m²","Não sei"])}
- <label class="f">Funcionários por turno, contando você</label>${chipSet("func",["1","2","3","4","5 ou mais"])}
- <label class="f">O que você vende (pode marcar vários)</label>${chipSet("prod",["Sorvete de massa","Açaí","Sorvete de máquina","Milkshake","Picolé","Taças e sobremesas","Delivery","Lanches ou outros"],true)}`;
- ["nome","loja","cidade","email","wpp"].forEach(k=>document.getElementById(k).oninput=e=>{S.p[k]=e.target.value;check()});
+ <label class="f">${t?"A sua loja é":"A sua loja vai ser"}</label>${chipSet("tipo",["Sorveteria","Açaiteria","Sorveteria e açaiteria","Gelateria"])}
+ <label class="f">${t?"Como o cliente compra":"Como o cliente vai comprar"}</label>${chipSet("modelo",["Self-service (ele mesmo monta)","Balcão (a equipe serve)","Os dois","Ainda não sei"].filter(x=>t?x!=="Ainda não sei":true))}
+ <label class="f">${t?"Tamanho aproximado":"Tamanho do ponto"}</label>${chipSet("tam",(t?[]:["Ainda não tenho ponto"]).concat(["Até 30 m²","30 a 60 m²","60 a 100 m²","Mais de 100 m²","Não sei"]))}
+ ${t?`<label class="f">Funcionários por turno, contando você</label>${chipSet("func",["1","2","3","4","5 ou mais"])}`:""}
+ <label class="f">${t?"O que você vende":"O que você pretende vender"} (pode marcar vários)</label>${chipSet("prod",["Sorvete de massa","Açaí","Sorvete de máquina","Milkshake","Picolé","Taças e sobremesas","Delivery","Lanches ou outros"],true)}`;
+ ["nome","loja","cidade"].forEach(k=>document.getElementById(k).oninput=e=>{S.p[k]=e.target.value;check()});
  app.querySelectorAll(".chips").forEach(c=>c.onclick=e=>{const b=e.target.closest(".opt");if(!b)return;const k=c.dataset.k,v=b.dataset.v;
   if(Array.isArray(S.p[k])){S.p[k]=S.p[k].includes(v)?S.p[k].filter(x=>x!==v):[...S.p[k],v];b.classList.toggle("on")}
   else{S.p[k]=v;c.querySelectorAll(".opt").forEach(o=>o.classList.toggle("on",o===b))}check();save()});
- const check=()=>{const wOk=p.wpp.replace(/\D/g,"").length>=10,eOk=emailOk(p.email);const ok=p.nome.trim()&&p.loja.trim()&&p.cidade.trim()&&eOk&&wOk&&p.tipo&&p.modelo&&p.situacao;bN.disabled=!ok;
-  bN.textContent=ok?"Próxima":(p.email.trim()&&!eOk?"Confira o seu e-mail":(p.wpp.trim()&&!wOk?"Confira o WhatsApp com DDD":"Preencha seus dados e as escolhas"));};
+ const check=()=>{const ok=p.nome.trim()&&(t?p.loja.trim():true)&&p.cidade.trim()&&p.tipo&&p.modelo;bN.disabled=!ok;bN.textContent=ok?"Próxima":"Preencha seus dados e as escolhas"};
  check();
 }
 function pergunta(q){
  const a=areaOf(q.a),cur=S.r[q.i];
- const main=q.o.filter(o=>o[0]!==NS&&!o[0].startsWith(NA)),sec=q.o.filter(o=>o[0]===NS||o[0].startsWith(NA));
+ const isSec=o=>o[0]===NS||o[0].startsWith(NS)||o[0].startsWith(NA)||o[1]===null;
+ const main=q.o.filter(o=>!isSec(o)),sec=q.o.filter(isSec);
  const btn=(o,k,c)=>`<button type="button" class="opt ${c||""} ${cur===k?"on":""}" data-k="${k}"><span class="dot"></span>${esc(o[0])}</button>`;
  app.innerHTML=`<span class="area">${a.nome}</span><h2>${esc(q.q)}</h2>${q.d?`<div class="dica">${esc(q.d)}</div>`:'<div style="height:12px"></div>'}
  <div class="opts">${main.map(o=>btn(o,q.o.indexOf(o))).join("")}${sec.map(o=>btn(o,q.o.indexOf(o),"sec")).join("")}</div>`;
- app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.r[q.i]=+b.dataset.k;app.querySelectorAll(".opt").forEach(o=>o.classList.toggle("on",o===b));bN.disabled=false;save();setTimeout(()=>{if(S.r[q.i]===+b.dataset.k&&S.step===q.i+2){S.step++;render()}},280)});
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.r[q.i]=+b.dataset.k;app.querySelectorAll(".opt").forEach(o=>o.classList.toggle("on",o===b));bN.disabled=false;save();setTimeout(()=>{if(S.r[q.i]===+b.dataset.k&&S.step===q.i+3){S.step++;render()}},280)});
  bN.disabled=cur===undefined;bN.textContent="Próxima";
 }
 function abertas(){
+ const t=tem(),F=t?FOTOS_TEM:FOTOS_NAO;
  app.innerHTML=`<span class="area">Com as suas palavras</span><h2>Agora, conte do seu jeito</h2>
- <label class="f" for="prob">Qual é hoje o maior problema da sua loja (ou a sua maior dúvida, se ela ainda vai abrir)?</label><textarea id="prob" placeholder="Ex.: no fim de semana a fila embola e os clientes desistem">${esc(S.ab.prob)}</textarea>
- <label class="f" for="quer">O que você mais espera da Loja Modelo para a sua loja?</label><textarea id="quer">${esc(S.ab.quer)}</textarea>
- <label class="f">Fotos da loja (opcional, mas ajuda muito)</label><p class="dica" style="margin-top:0">As fotos entram no PDF do seu diagnóstico. Toque em cada quadro para escolher a foto.</p>
- <div class="fotos">${FOTOS.map((f,i)=>`<label class="foto" for="f${i}">${fotos[i]?`<img src="${fotos[i]}" alt="${f}">`:"+"}<span>${f}</span><input type="file" accept="image/*" id="f${i}" data-i="${i}"></label>`).join("")}</div>`;
+ <label class="f" for="prob">${t?"Qual é hoje o maior problema da sua loja?":"Qual é a sua maior dúvida para abrir a loja?"}</label><textarea id="prob" placeholder="${t?"Ex.: no fim de semana a fila embola e os clientes desistem":"Ex.: não sei quantos freezers vou precisar"}">${esc(S.ab.prob)}</textarea>
+ <label class="f" for="quer">O que você mais espera da Loja Modelo?</label><textarea id="quer">${esc(S.ab.quer)}</textarea>
+ <label class="f">${t?"Fotos da loja":"Fotos do ponto ou de referências"} (opcional)</label><p class="dica" style="margin-top:0">As fotos ficam só no PDF do seu diagnóstico, para você guardar junto. Toque em cada quadro para escolher a foto.</p>
+ <div class="fotos">${F.map((f,i)=>`<label class="foto" for="f${i}">${fotos[i]?`<img src="${fotos[i]}" alt="${f}">`:"+"}<span>${f}</span><input type="file" accept="image/*" id="f${i}" data-i="${i}"></label>`).join("")}</div>`;
  ["prob","quer"].forEach(k=>document.getElementById(k).oninput=e=>{S.ab[k]=e.target.value;save()});
  app.querySelectorAll(".foto input").forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);fotos[inp.dataset.i]=c.toDataURL("image/jpeg",.75);abertas()};im.src=rd.result};rd.readAsDataURL(f)});
- bN.disabled=false;bN.textContent="Próxima";
+ bN.disabled=false;bN.textContent="Ver minha mandala";
 }
-function agenda(){
- const g=S.ag,chips=(k,vals)=>`<div class="chips" data-k="${k}">${vals.map(v=>`<button type="button" class="opt ${g[k].includes(v)?"on":""}" data-v="${esc(v)}"><span class="dot"></span>${esc(v)}</button>`).join("")}</div>`;
- app.innerHTML=`<span class="area">Sua agenda</span><h2>Quando você pode participar da apresentação?</h2>
- <div class="dica">A apresentação do diagnóstico é on-line, com um dos nossos arquitetos. Marque todas as opções em que você costuma estar livre. Confirmamos o dia e o horário com você pelo WhatsApp ou e-mail.</div>
- <label class="f">Dias da semana (pode marcar vários)</label>${chips("dias",DIAS)}
- <label class="f">Períodos (pode marcar vários)</label>${chips("periodos",PERIODOS)}
- <label class="f" for="obs">Alguma observação sobre horários? (opcional)</label><textarea id="obs" style="min-height:80px" placeholder="Ex.: às quartas só depois das 15h">${esc(g.obs)}</textarea>`;
- app.querySelectorAll(".chips").forEach(c=>c.onclick=e=>{const b=e.target.closest(".opt");if(!b)return;const k=c.dataset.k,v=b.dataset.v;
-  g[k]=g[k].includes(v)?g[k].filter(x=>x!==v):[...g[k],v];b.classList.toggle("on");check();save()});
- document.getElementById("obs").oninput=e=>{g.obs=e.target.value;save()};
- const check=()=>{const ok=g.dias.length&&g.periodos.length;bN.disabled=!ok;bN.textContent=ok?"Ver minha mandala":"Marque ao menos um dia e um período"};
- check();
-}
-const agendaTxt=()=>{const g=S.ag,ord=(arr,ref)=>ref.filter(x=>arr.includes(x));return `${ord(g.dias,DIAS).join(", ")||"—"} · ${ord(g.periodos,PERIODOS).join(", ")||"—"}${g.obs.trim()?` · ${g.obs.trim()}`:""}`};
 function notas(){
- return AREAS.map(a=>{const qs=Q.filter(q=>q.a===a.id);let s=0,n=0,ns=0;
+ return AREAS.map(a=>{const qs=Q().filter(q=>q.a===a.id);let s=0,n=0,ns=0;
   qs.forEach(q=>{const k=S.r[q.i];if(k===undefined)return;const v=q.o[k][1];if(v===null)return;if(v==="ns"){ns++;s+=30;n++}else{s+=v;n++}});
   const nota=n?Math.round(s/n):null;const st=nota===null?"na":nota>=75?"bom":nota>=50?"aten":"crit";return{...a,nota,st,ns}});
 }
-const ST={crit:["Crítico","--crit","Precisa de ação logo: é aqui que a loja mais perde vendas ou conforto."],aten:["Precisa de atenção","--aten","Funciona, mas tem ajustes que fazem diferença."],bom:["Bom","--bom","Está no caminho certo. Vamos só manter e refinar."],na:["Sem dados","--mut","Não se aplica à sua loja."]};
+const STtem={crit:["Crítico","--crit","Precisa de ação logo: é aqui que a loja mais perde vendas ou conforto."],aten:["Precisa de atenção","--aten","Funciona, mas tem ajustes que fazem diferença."],bom:["Bom","--bom","Está no caminho certo. Vale manter e refinar."],na:["Sem dados","--mut","Não se aplica à sua loja."]};
+const STnao={crit:["Ainda indefinido","--crit","Ainda falta decidir o principal desta área. Comece por aqui."],aten:["Em definição","--aten","Você já tem uma ideia, mas ainda há pontos em aberto."],bom:["Bem encaminhado","--bom","Esta área já está bem pensada. Use as aulas para confirmar."],na:["Sem dados","--mut","Não se aplica ao seu projeto."]};
+const ST=()=>tem()?STtem:STnao;
 const probe=document.createElement("i");probe.style.display="none";document.body.appendChild(probe);
 const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||"#888"};
 function mandala(svg,N){
- const W=svg.clientWidth||480,c=W/2,R=W*0.30,r0=W*0.085,lab=W*0.345,n=N.length,fs=W<420?10.5:13;
+ const W=svg.clientWidth||480,c=W/2,R=W*0.30,r0=W*0.085,lab=W*0.345,n=N.length,fs=W<420?10.5:13,STx=ST();
  const pt=(r,a)=>[c+r*Math.cos(a),c+r*Math.sin(a)];
  const arc=(r1,r2,a1,a2)=>{const[x1,y1]=pt(r2,a1),[x2,y2]=pt(r2,a2),[x3,y3]=pt(r1,a2),[x4,y4]=pt(r1,a1);return`M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z`};
  const rr=v=>r0+(R-r0)*v/100;let h="";
  [[100,"--bomT"],[75,"--atenT"],[50,"--critT"]].forEach(z=>h+=`<circle cx="${c}" cy="${c}" r="${rr(z[0])}" fill="${col(z[1])}"/>`);
  N.forEach((a,i)=>{const a1=-Math.PI/2+i*2*Math.PI/n+0.025,a2=a1+2*Math.PI/n-0.05;
-  if(a.nota!==null)h+=`<path d="${arc(r0,rr(Math.max(a.nota,6)),a1,a2)}" fill="${col(ST[a.st][1])}" stroke="${col("--card")}" stroke-width="2"/>`;
+  if(a.nota!==null)h+=`<path d="${arc(r0,rr(Math.max(a.nota,6)),a1,a2)}" fill="${col(STx[a.st][1])}" stroke="${col("--card")}" stroke-width="2"/>`;
   const am=(a1+a2)/2,[lx,ly]=pt(lab,am),anc=Math.abs(Math.cos(am))<0.3?"middle":Math.cos(am)>0?"start":"end";
   const words=a.nome.split(" "),lines=[];let l="";words.forEach(w=>{if((l+" "+w).trim().length>(W<420?11:14)){lines.push(l.trim());l=w}else l+=" "+w});lines.push(l.trim());
   const y0=ly-(lines.length-1)*fs*0.6;
-  h+=`<text x="${lx}" y="${y0}" text-anchor="${anc}" font-size="${fs}" font-family="Nunito Sans,Arial,sans-serif" font-weight="700" fill="${col("--ink")}">${lines.map((t,j)=>`<tspan x="${lx}" dy="${j?fs*1.15:0}">${esc(t)}</tspan>`).join("")}<tspan x="${lx}" dy="${fs*1.25}" fill="${col(ST[a.st][1])}">${a.nota===null?"—":a.nota+"%"}</tspan></text>`;});
+  h+=`<text x="${lx}" y="${y0}" text-anchor="${anc}" font-size="${fs}" font-family="Nunito Sans,Arial,sans-serif" font-weight="700" fill="${col("--ink")}">${lines.map((t,j)=>`<tspan x="${lx}" dy="${j?fs*1.15:0}">${esc(t)}</tspan>`).join("")}<tspan x="${lx}" dy="${fs*1.25}" fill="${col(STx[a.st][1])}">${a.nota===null?"—":a.nota+"%"}</tspan></text>`;});
  [50,75,100].forEach(v=>h+=`<circle cx="${c}" cy="${c}" r="${rr(v)}" fill="none" stroke="${col("--card")}" stroke-width="1.5" stroke-dasharray="3 4"/>`);
  const val=N.filter(a=>a.nota!==null),g=val.length?Math.round(val.reduce((s,a)=>s+a.nota,0)/val.length):0;
- h+=`<circle cx="${c}" cy="${c}" r="${r0-3}" fill="#4a1f5c"/><text x="${c}" y="${c+fs*0.2}" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="${fs*1.7}" fill="#fff">${g}%</text><text x="${c}" y="${c+fs*1.4}" text-anchor="middle" font-size="${fs*0.8}" fill="#fff">geral</text>`;
+ h+=`<circle cx="${c}" cy="${c}" r="${r0-3}" fill="#1F1F1F"/><text x="${c}" y="${c+fs*0.2}" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="${fs*1.7}" fill="#fff">${g}%</text><text x="${c}" y="${c+fs*1.4}" text-anchor="middle" font-size="${fs*0.8}" fill="#F07A3E">geral</text>`;
  svg.setAttribute("viewBox",`0 0 ${W} ${W}`);svg.innerHTML=h;
 }
 function resumoTxt(N){
- const p=S.p,ord=N.filter(a=>a.nota!==null).sort((a,b)=>a.nota-b.nota);
- return `Diagnóstico Loja Modelo Arqaçaí\n${p.nome} · ${p.loja} · ${p.cidade}\nE-mail: ${p.email} · WhatsApp: ${p.wpp}\n${p.tipo} · ${p.modelo} · ${p.situacao}\n\nDisponibilidade para a apresentação: ${agendaTxt()}\n\n`+N.map(a=>`${a.nome}: ${a.nota===null?"—":a.nota+"%"} (${ST[a.st][0]})`).join("\n")+
- `\n\nPrioridades: ${ord.slice(0,3).map(a=>a.nome).join(", ")}\n\nMaior problema: ${S.ab.prob||"—"}\nO que espera da Loja Modelo: ${S.ab.quer||"—"}`;
+ const p=S.p,ord=N.filter(a=>a.nota!==null).sort((a,b)=>a.nota-b.nota),STx=ST();
+ return `Diagnóstico Loja Modelo Arqaçaí\n${p.nome} · ${nomeLoja()} · ${p.cidade}\n${tem()?"Já tem loja":"Ainda vai abrir"} · ${p.tipo} · ${p.modelo}\n\n`+N.map(a=>`${a.nome}: ${a.nota===null?"—":a.nota+"%"} (${STx[a.st][0]})`).join("\n")+
+ `\n\nPrioridades: ${ord.slice(0,3).map(a=>`${a.nome} (${a.aula})`).join("; ")}\n\n${tem()?"Maior problema":"Maior dúvida"}: ${S.ab.prob||"—"}\nO que espera da Loja Modelo: ${S.ab.quer||"—"}`;
 }
 function resultado(){
- const N=notas(),p=S.p,ord=N.filter(a=>a.nota!==null).sort((a,b)=>a.nota-b.nota),cnt=k=>N.filter(a=>a.st===k).length;
- const nsList=Q.filter(q=>S.r[q.i]!==undefined&&q.o[S.r[q.i]][1]==="ns");
- const mailto=`mailto:${EMAIL}?subject=${encodeURIComponent(assunto())}&body=${encodeURIComponent("Olá, equipe Arqaçaí!\n\nSegue em anexo o PDF do diagnóstico da minha loja para agendarmos a apresentação.\n\n(Não esqueça de anexar o PDF antes de enviar.)\n\n"+resumoTxt(N))}`;
- app.innerHTML=`<div class="printhead"><img src="${LOGO}" alt=""><div><b style="font-family:Poppins;font-size:18px">Diagnóstico da loja · Loja Modelo Arqaçaí</b><br>${esc(p.nome)} · ${esc(p.loja)} · ${esc(p.cidade)}<br><span style="font-size:13px">${esc(p.email)} · ${esc(p.wpp)}</span></div></div>
- <div class="envio">
-  <span class="area" style="background:var(--card)">Falta só um passo</span>
-  <h2>Envie o seu diagnóstico para agendarmos a apresentação</h2>
-  <ol class="passos" style="margin:12px 0">
-   <li><div><b>Baixe o PDF</b><span>Toque em "Baixar o PDF do diagnóstico". Na janela que abrir, escolha <b>Salvar como PDF</b> (no celular, pode aparecer como "Compartilhar" ou "Imprimir"). As fotos vão junto.</span></div></li>
-   <li><div><b>Envie para o nosso e-mail</b><span>Mande o PDF anexado para:</span>
-    <div class="copia"><code id="cEmail">${EMAIL}</code><button class="btn gh" type="button" data-copy="cEmail">Copiar</button></div></div></li>
-   <li><div><b>Use exatamente este título no e-mail</b><span>É assim que identificamos o seu diagnóstico quando ele chega:</span>
-    <div class="copia"><code id="cAssunto">${esc(assunto())}</code><button class="btn gh" type="button" data-copy="cAssunto">Copiar</button></div>
-    <span>Formato: <b>DIAGNÓSTICO LOJA MODELO | Nome da loja | Cidade-UF</b></span></div></li>
-   <li><div><b>Aguarde o nosso contato</b><span>Um dos nossos arquitetos confirma com você o dia e o horário da apresentação, dentro da disponibilidade que você marcou: <b>${esc(agendaTxt())}</b>.</span></div></li>
+ const N=notas(),p=S.p,t=tem(),STx=ST(),ord=N.filter(a=>a.nota!==null).sort((a,b)=>a.nota-b.nota),cnt=k=>N.filter(a=>a.st===k).length;
+ const nsList=Q().filter(q=>S.r[q.i]!==undefined&&q.o[S.r[q.i]][1]==="ns");
+ const F=t?FOTOS_TEM:FOTOS_NAO;
+ app.innerHTML=`<div class="printhead"><img src="${LOGO}" alt=""><div><b style="font-family:Poppins;font-size:18px">Diagnóstico · Loja Modelo Arqaçaí</b><br>${esc(p.nome)} · ${esc(nomeLoja())} · ${esc(p.cidade)}<br><span style="font-size:13px">${t?"Já tem loja":"Ainda vai abrir"}</span></div></div>
+ <span class="area">Seu resultado</span>
+ <h1>A mandala da <em>${esc(nomeLoja())}</em></h1>
+ <p class="lead">${t
+  ?`${cnt("crit")?`${cnt("crit")} ${cnt("crit")>1?"áreas estão críticas":"área está crítica"}, `:""}${cnt("aten")} ${cnt("aten")===1?"precisa":"precisam"} de atenção e ${cnt("bom")} ${cnt("bom")===1?"está boa":"estão boas"}. Quanto mais cheia a pétala, melhor está a área.`
+  :`${cnt("bom")} ${cnt("bom")===1?"área já está bem encaminhada":"áreas já estão bem encaminhadas"}, ${cnt("aten")} ${cnt("aten")===1?"está":"estão"} em definição${cnt("crit")?` e ${cnt("crit")} ${cnt("crit")>1?"ainda estão indefinidas":"ainda está indefinida"}`:""}. Quanto mais cheia a pétala, mais pronta está essa parte do seu projeto.`}</p>
+ <div class="fig"><svg id="mand" role="img" aria-label="Mandala com a nota de cada área"></svg></div>
+ <div class="leg"><span><i style="background:var(--crit)"></i>${STx.crit[0]} (abaixo de 50%)</span><span><i style="background:var(--aten)"></i>${STx.aten[0]} (50 a 74%)</span><span><i style="background:var(--bom)"></i>${STx.bom[0]} (75% ou mais)</span></div>
+ <div class="prio"><h3>Por onde começar</h3>Estas são as 3 áreas que pedem mais cuidado ${t?"na sua loja":"no seu projeto"}. Dê atenção especial às aulas indicadas:<ol>${ord.slice(0,3).map(a=>`<li><b>${a.nome}</b> (${a.nota}%) · ${a.aula}</li>`).join("")}</ol></div>
+ <h2>Área por área</h2><div class="cards">${[...ord,...N.filter(a=>a.nota===null)].map(a=>`<div class="ac" style="--c:var(${STx[a.st][1]})"><div class="h"><div><span class="tag">${STx[a.st][0]}</span><h3 style="margin:2px 0 0">${a.nome}</h3></div><span class="n">${a.nota===null?"—":a.nota+"%"}</span></div><p>${STx[a.st][2]}${a.ns?` Você marcou "não sei" em ${a.ns} ${a.ns>1?"perguntas":"pergunta"}: as aulas vão ajudar a responder.`:""}</p>${a.nota!==null?`<span class="aula">📺 ${a.aula}</span>`:""}</div>`).join("")}</div>
+ ${nsList.length?`<h2 style="margin-top:26px">Para descobrir nas aulas</h2><div class="resp">${nsList.map(q=>`<div>${esc(q.q)}</div>`).join("")}</div>`:""}
+ <div class="prox"><h2 style="margin-bottom:6px">Seus próximos passos</h2>
+  <ol class="passos" style="margin:12px 0 0">
+   <li><div><b>Assista às aulas na ordem</b><span>As aulas da Loja Modelo são liberadas uma por dia. Dê atenção especial às áreas que apareceram em vermelho e amarelo.</span></div></li>
+   <li><div><b>Baixe a prancha de cada aula</b><span>Os PDFs ficam logo abaixo da descrição de cada aula. Acompanhe o vídeo com a prancha aberta.</span></div></li>
+   <li><div><b>Tire suas dúvidas na plataforma</b><span>O suporte da Loja Modelo acontece pelos <b>comentários das aulas</b>. Veja como funciona na aula <b>Como tirar suas dúvidas</b>, no módulo Suporte e dúvidas.</span></div></li>
   </ol>
-  <div class="acts" style="margin-top:8px">
-   <button class="btn" id="pdf" type="button">1 · Baixar o PDF do diagnóstico</button>
-   <a class="btn" id="mail" style="display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center" href="${mailto}">2 · Abrir meu e-mail já com o título</a>
-   <div class="msg" id="msg"></div>
-   <p class="dica" style="margin:0">O botão de e-mail já preenche o destinatário e o título, mas o PDF você precisa <b>anexar</b> antes de enviar. Se o botão não abrir o seu e-mail, copie o endereço e o título acima e envie pelo seu aplicativo de e-mail.</p>
-  </div>
  </div>
- <h1>A mandala da ${esc(p.loja||"sua loja")}</h1>
- <p class="lead">${cnt("crit")?`${cnt("crit")} ${cnt("crit")>1?"áreas estão críticas":"área está crítica"}, `:""}${cnt("aten")} ${cnt("aten")===1?"precisa":"precisam"} de atenção e ${cnt("bom")} ${cnt("bom")===1?"está boa":"estão boas"}. Quanto mais cheia a pétala, melhor está a área.</p>
- <div class="fig"><svg id="mand" role="img" aria-label="Mandala com a nota de cada área da loja"></svg></div>
- <div class="leg"><span><i style="background:var(--crit)"></i>Crítico (abaixo de 50%)</span><span><i style="background:var(--aten)"></i>Atenção (50 a 74%)</span><span><i style="background:var(--bom)"></i>Bom (75% ou mais)</span></div>
- <div class="prio"><h3 style="color:#fff">Por onde vamos começar</h3>Estas são as 3 áreas mais urgentes da sua loja. O arquiteto vai olhar para elas com prioridade na apresentação do diagnóstico:<ol>${ord.slice(0,3).map(a=>`<li><b>${a.nome}</b> (${a.nota}%)</li>`).join("")}</ol></div>
- <h2>Área por área</h2><div class="cards">${[...ord,...N.filter(a=>a.nota===null)].map(a=>`<div class="ac" style="--c:var(${ST[a.st][1]})"><div class="h"><div><span class="tag">${ST[a.st][0]}</span><h3 style="margin:2px 0 0">${a.nome}</h3></div><span class="n">${a.nota===null?"—":a.nota+"%"}</span></div><p>${ST[a.st][2]}${a.ns?` Você marcou "não sei" em ${a.ns} ${a.ns>1?"perguntas":"pergunta"}: vamos conferir juntos.`:""}</p></div>`).join("")}</div>
- ${nsList.length?`<h2 style="margin-top:26px">Para conferir juntos</h2><div class="resp">${nsList.map(q=>`<div>${esc(q.q)}</div>`).join("")}</div>`:""}
  <div class="acts noprint">
-  <button class="btn gh" id="pdf2" type="button">Baixar o PDF do diagnóstico</button>
+  <button class="btn" id="pdf" type="button">Baixar o PDF do meu diagnóstico</button>
   <button class="btn gh" id="copy" type="button">Copiar o resumo</button>
-  <div class="msg" id="msg2"></div>
+  <div class="msg" id="msg"></div>
   <button class="btn gh" id="edit" type="button">Revisar minhas respostas</button>
  </div>
- <details style="margin-top:26px" open><summary style="font-weight:700;cursor:pointer">Todas as respostas</summary>
- <div class="resp"><div><b>Contato</b>${esc([p.nome,p.email,p.wpp,p.cidade].filter(Boolean).join(" · "))}</div>
- <div><b>Disponibilidade para a apresentação</b>${esc(agendaTxt())}</div>
- <div><b>Perfil da loja</b>${esc([p.tipo,p.modelo,p.situacao,p.tam,p.func&&p.func+" funcionário(s) por turno",p.prod.join(", ")].filter(Boolean).join(" · "))}</div>
- ${AREAS.map(a=>`<div><b style="color:var(--roxo2)">${a.nome}</b></div>`+Q.filter(q=>q.a===a.id).map(q=>`<div><b>${esc(q.q)}</b>${S.r[q.i]===undefined?"—":esc(q.o[S.r[q.i]][0])}</div>`).join("")).join("")}
- <div><b>Maior problema hoje</b>${esc(S.ab.prob)||"—"}</div><div><b>O que espera da Loja Modelo</b>${esc(S.ab.quer)||"—"}</div></div></details>
- ${Object.keys(fotos).length?`<h2 style="margin-top:26px">Fotos da loja</h2><div class="fotos">${Object.keys(fotos).map(i=>`<figure style="margin:0"><img src="${fotos[i]}" style="width:100%;border-radius:10px" alt="${FOTOS[i]}"><figcaption style="font-size:13px">${FOTOS[i]}</figcaption></figure>`).join("")}</div>`:""}`;
+ <details style="margin-top:26px"><summary style="font-weight:700;cursor:pointer">Todas as respostas</summary>
+ <div class="resp"><div><b>Momento</b>${t?"Já tem loja":"Ainda vai abrir"}</div>
+ <div><b>${t?"Perfil da loja":"Perfil do projeto"}</b>${esc([p.tipo,p.modelo,p.tam,p.func&&p.func+" funcionário(s) por turno",p.prod.join(", ")].filter(Boolean).join(" · "))}</div>
+ ${AREAS.map(a=>`<div><b style="color:var(--lar2)">${a.nome}</b></div>`+Q().filter(q=>q.a===a.id).map(q=>`<div><b>${esc(q.q)}</b>${S.r[q.i]===undefined?"—":esc(q.o[S.r[q.i]][0])}</div>`).join("")).join("")}
+ <div><b>${t?"Maior problema hoje":"Maior dúvida"}</b>${esc(S.ab.prob)||"—"}</div><div><b>O que espera da Loja Modelo</b>${esc(S.ab.quer)||"—"}</div></div></details>
+ ${Object.keys(fotos).length?`<h2 style="margin-top:26px">Fotos</h2><div class="fotos">${Object.keys(fotos).map(i=>`<figure style="margin:0"><img src="${fotos[i]}" style="width:100%;border-radius:10px" alt="${F[i]}"><figcaption style="font-size:13px">${F[i]}</figcaption></figure>`).join("")}</div>`:""}`;
  const svg=document.getElementById("mand");const ro=new ResizeObserver(()=>mandala(svg,N));ro.observe(svg);
  try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>mandala(svg,N))}catch(e){}
- const mo=new MutationObserver(()=>mandala(svg,N));mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
- const msg=(t,id)=>document.getElementById(id||"msg").textContent=t;
- const doPdf=id=>{const old=document.title;document.title=assunto().replace(/[|\/\\:*?"<>]+/g,"-").replace(/\s+-\s+/g," - ");try{window.print();msg("Na janela que abriu, escolha \"Salvar como PDF\". Depois, envie o arquivo para "+EMAIL+".",id)}catch(e){msg("Não foi possível abrir o PDF aqui. Abra o link no navegador do celular ou do computador.",id)}setTimeout(()=>document.title=old,1500)};
- document.getElementById("pdf").onclick=()=>doPdf("msg");
- document.getElementById("pdf2").onclick=()=>doPdf("msg2");
- const copiar=(t,ok,id)=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>msg(ok,id),()=>msg("Não foi possível copiar neste aparelho. Selecione o texto e copie manualmente.",id))};
- app.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.copy);copiar(el.textContent,b.dataset.copy==="cEmail"?"E-mail copiado.":"Título copiado.","msg");b.textContent="Copiado ✓";setTimeout(()=>b.textContent="Copiar",1800)});
- document.getElementById("copy").onclick=()=>copiar(resumoTxt(N),"Resumo copiado.","msg2");
+ const msg=t2=>document.getElementById("msg").textContent=t2;
+ document.getElementById("pdf").onclick=()=>{const det=app.querySelector("details");det.open=true;const old=document.title;document.title=`Diagnóstico Loja Modelo - ${nomeLoja()}`.replace(/[|\/\\:*?"<>]+/g,"-");try{window.print();msg("Na janela que abriu, escolha \"Salvar como PDF\" para guardar o arquivo.")}catch(e){msg("Não foi possível abrir o PDF aqui. Abra o link no navegador do celular ou do computador.")}setTimeout(()=>document.title=old,1500)};
+ document.getElementById("copy").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(resumoTxt(N)):Promise.reject()).then(()=>msg("Resumo copiado."),()=>msg("Não foi possível copiar neste aparelho."))};
  document.getElementById("edit").onclick=()=>{S.step=1;render()};
 }
 bN.onclick=()=>{if(bN.disabled)return;S.step++;render()};
