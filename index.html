@@ -165,12 +165,13 @@ const FOTOS_NAO=["Fachada do ponto","Interior do ponto","Planta ou croqui","Refe
 const PERFIL={nome:"",loja:"",cidade:"",caminho:"",tipo:"",modelo:"",tam:"",func:"",prod:[]};
 let S={step:0,p:{...PERFIL},r:{},ab:{prob:"",quer:""}};
 const fotos={};
-try{const s=JSON.parse(localStorage.getItem("diagLojaModelo2")||"null");if(s&&s.p){S=Object.assign(S,s);S.p=Object.assign({...PERFIL},S.p)}}catch(e){}
-const save=()=>{try{localStorage.setItem("diagLojaModelo2",JSON.stringify(S))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem(/[?&]teste/.test(location.search)?"diagLojaModeloTeste":"diagLojaModelo2")||"null");if(s&&s.p){S=Object.assign(S,s);S.p=Object.assign({...PERFIL},S.p)}}catch(e){}
+const save=()=>{try{localStorage.setItem(/[?&]teste/.test(location.search)?"diagLojaModeloTeste":"diagLojaModelo2",JSON.stringify(S))}catch(e){}};
 const app=document.getElementById("app"),nav=document.getElementById("nav"),prog=document.getElementById("prog");
 const bN=document.getElementById("bNext"),bB=document.getElementById("bBack");
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const areaOf=id=>AREAS.find(a=>a.id===id);
+const TESTE=/[?&]teste/.test(location.search);
 const tem=()=>S.p.caminho==="tem";
 const Q=()=>QS[S.p.caminho||"tem"];
 const nomeLoja=()=>(S.p.loja||"").trim()||(tem()?"sua loja":"sua futura loja");
@@ -216,10 +217,13 @@ function caminho(){
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(S.p.caminho&&S.p.caminho!==v)S.r={};S.p.caminho=v;
   app.querySelectorAll(".opt").forEach(o=>o.classList.toggle("on",o===b));bN.disabled=false;save();setTimeout(()=>{if(S.step===1){S.step=2;render()}},280)});
  bN.disabled=!c;bN.textContent="Próxima";
+ if(TESTE)app.insertAdjacentHTML("beforeend",`<div class="dica" style="margin-top:22px"><b>Modo de teste.</b> Os dados são preenchidos sozinhos. Para ver o resultado direto, escolha o caminho abaixo:</div><div class="opts"><button type="button" class="opt sec" data-auto="tem">Ver resultado de exemplo · já tenho loja</button><button type="button" class="opt sec" data-auto="nao">Ver resultado de exemplo · ainda vou abrir</button></div>`);
+ app.querySelectorAll("[data-auto]").forEach(b=>b.onclick=e=>{e.stopPropagation();const v=b.dataset.auto;S.p={...PERFIL,nome:"Teste",loja:v==="tem"?"Loja Teste":"",cidade:"Cidade - UF",caminho:v,tipo:"Sorveteria e açaiteria",modelo:"Os dois",prod:[]};S.r={};QS[v].forEach(q=>{const opts=q.o.map((o,k)=>[o,k]).filter(x=>x[0][1]!==null);S.r[q.i]=opts[Math.floor(Math.random()*opts.length)][1]});S.ab={prob:"",quer:""};S.step=QS[v].length+4;render()});
 }
 const chipSet=(key,vals,multi)=>`<div class="chips" data-k="${key}">${vals.map(v=>`<button type="button" class="opt ${multi?(S.p[key].includes(v)?"on":""):(S.p[key]===v?"on":"")}" data-v="${esc(v)}"><span class="dot"></span>${esc(v)}</button>`).join("")}</div>`;
 function perfil(){
  const p=S.p,t=tem();
+ if(TESTE){p.nome=p.nome||"Teste";p.loja=p.loja||"Loja Teste";p.cidade=p.cidade||"Cidade - UF";p.tipo=p.tipo||"Sorveteria e açaiteria";p.modelo=p.modelo||"Os dois"}
  app.innerHTML=`<span class="area">${t?"Sobre a sua loja":"Sobre o seu projeto"}</span><h2>${t?"Conte um pouco sobre a sua loja":"Conte um pouco sobre o seu projeto"}</h2><div class="dica">Esses dados aparecem só no seu diagnóstico e no PDF, se você baixar.</div>
  <label class="f" for="nome">Seu nome</label><input type="text" id="nome" value="${esc(p.nome)}" autocomplete="name">
  <label class="f" for="loja">${t?"Nome da loja":"Nome da loja (se já tiver)"}</label><input type="text" id="loja" value="${esc(p.loja)}">
@@ -233,7 +237,7 @@ function perfil(){
  app.querySelectorAll(".chips").forEach(c=>c.onclick=e=>{const b=e.target.closest(".opt");if(!b)return;const k=c.dataset.k,v=b.dataset.v;
   if(Array.isArray(S.p[k])){S.p[k]=S.p[k].includes(v)?S.p[k].filter(x=>x!==v):[...S.p[k],v];b.classList.toggle("on")}
   else{S.p[k]=v;c.querySelectorAll(".opt").forEach(o=>o.classList.toggle("on",o===b))}check();save()});
- const check=()=>{const ok=p.nome.trim()&&(t?p.loja.trim():true)&&p.cidade.trim()&&p.tipo&&p.modelo;bN.disabled=!ok;bN.textContent=ok?"Próxima":"Preencha seus dados e as escolhas"};
+ const check=()=>{const ok=TESTE||(p.nome.trim()&&(t?p.loja.trim():true)&&p.cidade.trim()&&p.tipo&&p.modelo);bN.disabled=!ok;bN.textContent=ok?"Próxima":"Preencha seus dados e as escolhas"};
  check();
 }
 function pergunta(q){
